@@ -1,11 +1,20 @@
-import React from 'react';
+import React, { useState } from 'react';
+import Cards from '../components/Cards';
+import Search from '../components/Search';
 
 const Home = () => {
+  const [searchString, setSearchString] = useState("");
+
+  const searchStringUpdated = (searchString) => {
+    setSearchString(searchString);
+  };
+
   return (
     <>
-        Hello Page
+      <Search searchStringUpdated={searchStringUpdated} />
+      <Cards searchString={searchString} />
     </>
   );
-}
+};
 
 export default Home;
